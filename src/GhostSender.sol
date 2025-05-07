@@ -14,7 +14,7 @@ abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
         bytes calldata message,
         bytes calldata signature,
         uint256 timestamp
-    ) external payable override {
+    ) public payable {
         verifySignature(abi.encode(dstChainId, to, message, timestamp), signature);
         (bool success,) = relayer.call{value: msg.value}("");
         if (!success) revert CallFailed();
