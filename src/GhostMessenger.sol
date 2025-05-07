@@ -11,5 +11,5 @@ abstract contract GhostMessenger is GhostSender, GhostReceiver {
         address _relayer,
         address _owner,
         address _feeValidator
-    ) GhostRelayer(_relayer) FeeValidation(_feeValidator) {}
+    ) GhostRelayer(_relayer, _owner) FeeValidation(_feeValidator) {}
 }
