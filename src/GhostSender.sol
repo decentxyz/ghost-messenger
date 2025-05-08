@@ -10,14 +10,15 @@ abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
     uint256 private nonce = 1;
 
     function gmSend(
-        uint256 dstChainId,
-        address to,
-        bytes calldata message,
-        bytes calldata signature,
-        uint256 timestamp
+        uint256 dstChainId, // dst chain for message to go to
+        address to, // dst contract for message to be called
+        bytes calldata message, // any additional data to be passed
+        uint256 timestamp, // timestamp for function call
+        uint256 val, // value of call
+        bytes calldata signature
     ) public payable {
-        verifySignature(abi.encode(dstChainId, to, message, timestamp), signature);
-        (bool success,) = relayer.call{value: msg.value}("");
+        verifySignature(abi.encode(dstChainId, to, message, timestamp, val), signature);
+        (bool success,) = relayer.call{value: val}("");
         if (!success) revert CallFailed();
         emit gmSent(block.chainid, dstChainId, to, message, signature, nonce);
         nonce +=1;
