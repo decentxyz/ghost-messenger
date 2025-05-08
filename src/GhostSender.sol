@@ -7,6 +7,7 @@ import {GhostRelayer} from "./GhostRelayer.sol";
 
 abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
     error CallFailed();
+    uint256 private nonce = 1;
 
     function gmSend(
         uint256 dstChainId,
@@ -18,6 +19,7 @@ abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
         verifySignature(abi.encode(dstChainId, to, message, timestamp), signature);
         (bool success,) = relayer.call{value: msg.value}("");
         if (!success) revert CallFailed();
-        emit gmSent(block.chainid, dstChainId, to, message, signature);
+        emit gmSent(block.chainid, dstChainId, to, message, signature, nonce);
+        nonce +=1;
     }
 }
