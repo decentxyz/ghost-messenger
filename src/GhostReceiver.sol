@@ -7,11 +7,11 @@ import {FeeValidation} from "./utils/FeeValidation.sol";
 
 abstract contract GhostReceiver is IGhostReceiver, GhostRelayer {
 
-    function gmReceive(uint256 srcChainId, uint256 dstChainId, bytes calldata message) payable public onlyRelayer {
-      _gmReceive(srcChainId, dstChainId, message);
-      emit gmReceived(srcChainId, dstChainId, address(this), message);
+    function gmReceive(uint256 srcChainId, bytes calldata message) payable public onlyRelayer {
+      _gmReceive(srcChainId, message);
+      emit gmReceived(srcChainId, block.chainid, address(this), message);
     }
 
-    function _gmReceive(uint256 srcChainId, uint256 dstChainId, bytes calldata message) internal virtual;
+    function _gmReceive(uint256 srcChainId, bytes calldata message) internal virtual;
 
 }
