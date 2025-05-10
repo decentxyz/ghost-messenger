@@ -18,6 +18,7 @@ abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
         uint256 fee, // value of call
         bytes calldata signature
     ) public payable {
+        if (to != peers[dstChainId]) revert OnlyPeer();
         if (msg.value < fee) revert InsufficientFee();
         verifySignature(abi.encode(dstChainId, to, message, deadline, fee), signature);
         (bool success,) = relayer.call{value: fee}("");
