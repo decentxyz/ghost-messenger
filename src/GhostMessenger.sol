@@ -7,9 +7,8 @@ import {GhostSender} from "./GhostSender.sol";
 import {FeeValidation} from "./utils/FeeValidation.sol";
 
 abstract contract GhostMessenger is GhostSender, GhostReceiver {
-    constructor(
-        address _relayer,
-        address _owner,
-        address _feeValidator
-    ) GhostRelayer(_relayer, _owner) FeeValidation(_feeValidator) {}
+    constructor(address _relayer, address _owner, address _feeValidator)
+        GhostRelayer(_relayer, _owner)
+        FeeValidation(_feeValidator)
+    {}
 }

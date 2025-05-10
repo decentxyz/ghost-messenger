@@ -8,6 +8,7 @@ import {GhostRelayer} from "./GhostRelayer.sol";
 abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
     error CallFailed();
     error InsufficientFee();
+
     uint256 private nonce = 1;
 
     function gmSend(
@@ -24,6 +25,6 @@ abstract contract GhostSender is FeeValidation, GhostRelayer, IGhostSender {
         (bool success,) = relayer.call{value: fee}("");
         if (!success) revert CallFailed();
         emit gmSent(block.chainid, dstChainId, to, message, signature, nonce);
-        nonce +=1;
+        nonce += 1;
     }
 }

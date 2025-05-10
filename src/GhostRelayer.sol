@@ -6,8 +6,9 @@ import {FeeValidation} from "./utils/FeeValidation.sol";
 import {Owned} from "@solmate/auth/Owned.sol";
 
 abstract contract GhostRelayer is Owned {
-    mapping (uint256 peerId => address sender) peers;
+    mapping(uint256 peerId => address sender) peers;
     address internal relayer;
+
     error InvalidRelayer();
     error OnlyPeer();
 
@@ -16,15 +17,15 @@ abstract contract GhostRelayer is Owned {
     }
 
     modifier onlyRelayer() {
-      if (msg.sender != relayer) revert InvalidRelayer();
-      _;
+        if (msg.sender != relayer) revert InvalidRelayer();
+        _;
     }
 
     function transferRelayer(address _relayer) public onlyOwner {
-      relayer = _relayer;
+        relayer = _relayer;
     }
 
     function setPeer(uint256 peerId, address _sender) public onlyOwner {
-      peers[peerId] = _sender;
+        peers[peerId] = _sender;
     }
 }
