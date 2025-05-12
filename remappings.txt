@@ -1,1 +1,1 @@
-@solmate=./lib/solmate/src
+@solmate/=./lib/solmate/src/
