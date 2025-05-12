@@ -11,6 +11,7 @@ abstract contract GhostRelayer is Owned {
 
     error InvalidRelayer();
     error OnlyPeer();
+    error NoPeer();
 
     constructor(address _relayer, address _owner) Owned(_owner) {
         relayer = _relayer;
@@ -27,5 +28,9 @@ abstract contract GhostRelayer is Owned {
 
     function setPeer(uint256 peerId, address _sender) public onlyOwner {
         peers[peerId] = _sender;
+    }
+
+    function getPeer(uint256 peerId) public view returns (address){
+        return peers[peerId];
     }
 }

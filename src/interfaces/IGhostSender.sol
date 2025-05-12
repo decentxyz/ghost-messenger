@@ -6,7 +6,6 @@ interface IGhostSender {
 
     function gmSend(
         uint256 dstChainId,
-        address to,
         bytes calldata message,
         uint256 deadline,
         uint256 fee,
