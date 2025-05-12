@@ -30,7 +30,7 @@ abstract contract GhostRelayer is Owned {
         peers[peerId] = _sender;
     }
 
-    function getPeer(uint256 peerId) public view returns (address){
+    function getPeer(uint256 peerId) public view returns (address) {
         return peers[peerId];
     }
 }
